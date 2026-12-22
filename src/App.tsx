@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect, useRef, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Github, 
@@ -27,8 +27,6 @@ import {
   Users
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from './constants';
-
-const achievementImg = '/1744100530429.jpg';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -565,6 +563,68 @@ const Footer = () => (
   </footer>
 );
 
+const AboutGallery = () => {
+  const images = PORTFOLIO_DATA.galleryImages;
+  const [current, setCurrent] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const startTimer = () => {
+    timerRef.current = setInterval(() => {
+      setCurrent(prev => (prev + 1) % images.length);
+    }, 3000);
+  };
+
+  useEffect(() => {
+    startTimer();
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  }, [images.length]);
+
+  const goTo = (idx: number) => {
+    setCurrent(idx);
+    if (timerRef.current) clearInterval(timerRef.current);
+    startTimer();
+  };
+
+  return (
+    <div className="relative">
+      <div className="aspect-video rounded-3xl overflow-hidden shadow-xl bg-gray-100">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current}
+            src={images[current]}
+            alt={`Achievement photo ${current + 1}`}
+            className="w-full h-full object-cover object-top"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 }}
+            transition={{ duration: 0.5 }}
+          />
+        </AnimatePresence>
+      </div>
+      {/* Dot indicators */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+        {images.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => goTo(idx)}
+            className={`w-2 h-2 rounded-full transition-all ${idx === current ? 'bg-teal-primary w-5' : 'bg-white/70'}`}
+          />
+        ))}
+      </div>
+      {/* Badge */}
+      <div className="absolute -bottom-6 -right-6 glass-card p-6 flex items-center space-x-4">
+        <div className="w-12 h-12 bg-teal-primary text-white rounded-full flex items-center justify-center font-bold text-xl">
+          4
+        </div>
+        <div>
+          <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">Years of</p>
+          <p className="text-sm font-bold text-gray-900">Academic Excellence</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export default function App() {
   return (
     <div className="selection:bg-teal-primary/30 selection:text-teal-primary">
@@ -573,25 +633,7 @@ export default function App() {
       <div id="about" className="section-padding bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="relative">
-              <div className="aspect-video rounded-3xl overflow-hidden shadow-xl bg-gray-100">
-                <img 
-                  src={achievementImg} 
-                  alt="Gaurav Gunjan receiving achievement award" 
-                  className="w-full h-full object-cover object-top"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="absolute -bottom-6 -right-6 glass-card p-6 flex items-center space-x-4">
-                <div className="w-12 h-12 bg-teal-primary text-white rounded-full flex items-center justify-center font-bold text-xl">
-                  4
-                </div>
-                <div>
-                  <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">Years of</p>
-                  <p className="text-sm font-bold text-gray-900">Academic Excellence</p>
-                </div>
-              </div>
-            </div>
+            <AboutGallery />
             <div>
               <SectionHeading title="About Me" subtitle="My Journey" />
               <p className="text-gray-600 leading-relaxed mb-6">

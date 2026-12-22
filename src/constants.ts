@@ -8,6 +8,11 @@ export const PORTFOLIO_DATA = {
   github: "https://github.com/gaurav70031",
   resumeUrl: "/23BIS70031_GG.pdf",
   profileImage: "/Gaurav Gunjan.png",
+  galleryImages: [
+    "/1744100530429.jpg",
+    "/csi (1).jpeg",
+    "/csi (2).jpeg",
+  ],
   formspreeUrl: "https://formspree.io/f/mkoqdykp",
   objective: "Aspiring Computer Science student specializing in Information Security, seeking opportunities to apply skills in cybersecurity and software development and passionate about secure systems design and implementation, with a strong foundation in problem-solving and leadership. Eager to contribute to impactful cybersecurity projects and real-world solutions.",
   education: [
@@ -16,14 +21,14 @@ export const PORTFOLIO_DATA = {
       location: "Mohali, India",
       degree: "Bachelor of Engineering in Computer Science (Information Security Hons.)",
       period: "July 2023 – June 2027",
-      score: "CGPA: 8.46"
+      score: "CGPA: 8.45"
     },
     {
       institution: "Sainik School Tilaiya",
       location: "Jharkhand, India",
       degree: "Intermediate (CBSE)",
       period: "2021 – 2022",
-      score: "Percentage: 85.4%"
+      score: "Percentage: 85.2%"
     }
   ],
   skills: {
